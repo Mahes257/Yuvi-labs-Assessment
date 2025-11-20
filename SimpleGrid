@@ -1,0 +1,105 @@
+import java.util.*;
+
+public class SimpleGrid {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
+
+        int n;
+
+        while (true) {
+            System.out.print("Enter array size (for NxN array): ");
+            if (sc.hasNextInt()) {
+                n = sc.nextInt();
+                if (n > 0) break;
+            }
+            System.out.println("Invalid size. Try again.");
+            sc.nextLine();
+        }
+
+        int[][] arr = new int[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                arr[i][j] = (rand.nextInt(10) + 1) * 2;
+            }
+        }
+
+        System.out.println("\nGenerated 2D array:\n");
+
+        System.out.print("   ");
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%02d ", i);
+        }
+        System.out.println();
+
+        for (int i = 0; i < n; i++) {
+
+            for (int j = 0; j < n; j++) {
+                if (j == 0) System.out.print("   ");
+                System.out.print("+--");
+            }
+            System.out.println("+");
+
+            System.out.printf("%02d ", i);
+            for (int j = 0; j < n; j++) {
+                System.out.printf("|%2d", arr[i][j]);
+            }
+            System.out.println("|");
+        }
+
+        for (int j = 0; j < n; j++) {
+            System.out.print("   +--");
+        }
+        System.out.println("+");
+
+        int highlight;
+        while (true) {
+            System.out.print("\nEnter a number to highlight (even number 2–20): ");
+            if (sc.hasNextInt()) {
+                highlight = sc.nextInt();
+                if (highlight >= 2 && highlight <= 20 && highlight % 2 == 0)
+                    break;
+            }
+            System.out.println("Invalid number. Try again.");
+            sc.nextLine();
+        }
+
+        System.out.println("\nArray with " + highlight + " highlighted:\n");
+
+        int count = 0;
+
+        System.out.print("   ");
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%02d ", i);
+        }
+        System.out.println();
+
+        for (int i = 0; i < n; i++) {
+
+            for (int j = 0; j < n; j++) {
+                if (j == 0) System.out.print("   ");
+                System.out.print("+---");
+            }
+            System.out.println("+");
+
+            System.out.printf("%02d ", i);
+            for (int j = 0; j < n; j++) {
+                if (arr[i][j] == highlight) {
+                    System.out.printf("|[%d]", highlight);
+                    count++;
+                } else {
+                    System.out.printf("| %2d ", arr[i][j]);
+                }
+            }
+            System.out.println("|");
+        }
+
+        for (int j = 0; j < n; j++) {
+            System.out.print("   +---");
+        }
+        System.out.println("+");
+
+        System.out.println("\nNumber " + highlight + " appeared " + count + " time(s)");
+    }
+}
